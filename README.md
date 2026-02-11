@@ -1,112 +1,328 @@
-# Data Science Project Boilerplate
+# Predicción de Ventas con Series de Tiempo
 
-This boilerplate is designed to kickstart data science projects by providing a basic setup for database connections, data processing, and machine learning model development. It includes a structured folder organization for your datasets and a set of pre-defined Python packages necessary for most data science tasks.
+Proyecto de Machine Learning enfocado en el análisis y predicción de ventas utilizando técnicas de series temporales y modelos de forecasting.
 
-## Structure
+## 📋 Descripción
 
-The project is organized as follows:
+Este proyecto implementa modelos de series de tiempo para predecir ventas futuras basándose en datos históricos. Utiliza técnicas avanzadas de análisis temporal, descomposición de tendencias, estacionalidad y predicción mediante diversos algoritmos de forecasting.
 
-- **`src/app.py`** → Main Python script where your project will run.
-- **`src/explore.ipynb`** → Notebook for exploration and testing. Once exploration is complete, migrate the clean code to `app.py`.
-- **`src/utils.py`** → Auxiliary functions, such as database connection.
-- **`requirements.txt`** → List of required Python packages.
-- **`models/`** → Will contain your SQLAlchemy model classes.
-- **`data/`** → Stores datasets at different stages:
-  - **`data/raw/`** → Raw data.
-  - **`data/interim/`** → Temporarily transformed data.
-  - **`data/processed/`** → Data ready for analysis.
+## 🎯 Objetivos
 
+- Analizar patrones históricos de ventas
+- Identificar tendencias y estacionalidad en los datos
+- Desarrollar modelos predictivos precisos
+- Generar pronósticos de ventas a corto y mediano plazo
+- Proporcionar insights accionables para la toma de decisiones
 
-## ⚡ Initial Setup in Codespaces (Recommended)
+## 🚀 Características
 
-No manual setup is required, as **Codespaces is automatically configured** with the predefined files created by the academy for you. Just follow these steps:
+- **Análisis Exploratorio de Datos (EDA)** temporal
+- **Visualización** de tendencias y patrones estacionales
+- **Descomposición** de series temporales (tendencia, estacionalidad, residuos)
+- **Modelos de Predicción**:
+  - ARIMA (AutoRegressive Integrated Moving Average)
+  - SARIMA (Seasonal ARIMA)
+  - Prophet (Facebook)
+  - Suavizado Exponencial
+  - Modelos de Machine Learning (XGBoost, Random Forest)
+- **Validación** con métricas temporales
+- **Forecasting** de ventas futuras
 
-1. **Wait for the environment to configure automatically**.
-   - All necessary packages and the database will install themselves.
-   - The automatically created `username` and `db_name` are in the **`.env`** file at the root of the project.
-2. **Once Codespaces is ready, you can start working immediately**.
+## 📁 Estructura del Proyecto
 
+```
+Series-Tiempo-Prediccion-Ventas-Danny/
+│
+├── src/
+│   ├── app.py              # Script principal del proyecto
+│   ├── explore.ipynb       # Notebook para exploración de datos
+│   └── utils.py            # Funciones auxiliares y utilidades
+│
+├── data/
+│   ├── raw/                # Datos de ventas sin procesar
+│   ├── interim/            # Datos en proceso de transformación
+│   └── processed/          # Datos preparados para modelado
+│
+├── models/                 # Modelos entrenados guardados
+│
+├── .devcontainer/          # Configuración para desarrollo
+├── .vscode/                # Configuración de VS Code
+├── requirements.txt        # Dependencias del proyecto
+└── README.md              # Este archivo
+```
 
-## 💻 Local Setup (Only if you can't use Codespaces)
+## 🔧 Instalación
 
-**Prerequisites**
+### Opción 1: GitHub Codespaces (Recomendado)
 
-Make sure you have Python 3.11+ installed on your machine. You will also need pip to install the Python packages.
+1. Abre el repositorio en GitHub Codespaces
+2. El entorno se configurará automáticamente
+3. Todas las dependencias se instalarán de forma automática
+4. Variables de entorno en `.env` se configuran automáticamente
+5. ¡Comienza a trabajar inmediatamente!
 
-**Installation**
+### Opción 2: Instalación Local
 
-Clone the project repository to your local machine.
+**Requisitos Previos**
+- Python 3.11 o superior
+- pip (gestor de paquetes)
+- Git
 
-Navigate to the project directory and install the required Python packages:
+**Pasos de Instalación**
 
+1. Clona el repositorio:
+```bash
+git clone https://github.com/DannyAIX/Series-Tiempo-Prediccion-Ventas-Danny.git
+cd Series-Tiempo-Prediccion-Ventas-Danny
+```
+
+2. Crea un entorno virtual (recomendado):
+```bash
+python -m venv venv
+source venv/bin/activate  # En Windows: venv\Scripts\activate
+```
+
+3. Instala las dependencias:
 ```bash
 pip install -r requirements.txt
 ```
 
-**Create a database (if necessary)**
-
-Create a new database within the Postgres engine by customizing and executing the following command:
-
+4. Configura las variables de entorno:
 ```bash
-$ psql -U postgres -c "DO \$\$ BEGIN 
-    CREATE USER my_user WITH PASSWORD 'my_password'; 
-    CREATE DATABASE my_database OWNER my_user; 
-END \$\$;"
-```
-Connect to the Postgres engine to use your database, manipulate tables, and data:
-
-```bash
-$ psql -U my_user -d my_database
+cp .env.example .env
+# Edita .env con tus configuraciones
 ```
 
-Once inside PSQL, you can create tables, run queries, insert, update, or delete data, and much more!
+## 💻 Uso
 
-**Environment Variables**
-
-Create a .env file in the root directory of the project to store your environment variables, such as your database connection string:
-
-```makefile
-DATABASE_URL="postgresql://<USER>:<PASSWORD>@<HOST>:<PORT>/<DB_NAME>"
-
-#example
-DATABASE_URL="postgresql://my_user:my_password@localhost:5432/my_database"
-```
-
-## Running the Application
-
-To run the application, execute the app.py script from the root directory of the project:
+### Ejecutar el Análisis Completo
 
 ```bash
 python src/app.py
 ```
 
-## Adding Models
+### Exploración Interactiva
 
-To add SQLAlchemy model classes, create new Python script files within the models/ directory. These classes should be defined according to your database schema.
+Utiliza Jupyter Notebook para análisis exploratorio:
 
-Example model definition (`models/example_model.py`):
-
-```py
-from sqlalchemy.orm import declarative_base
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
-
-Base = declarative_base()
-
-class ExampleModel(Base):
-    __tablename__ = 'example_table'
-    id: Mapped[int] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(unique=True)
+```bash
+jupyter notebook src/explore.ipynb
 ```
 
-## Working with Data
+### Flujo de Trabajo
 
-You can place your raw datasets in the data/raw directory, intermediate datasets in data/interim, and processed datasets ready for analysis in data/processed.
+1. **Preparación de Datos**
+   - Coloca los datos de ventas en `data/raw/`
+   - Formato recomendado: CSV con columnas de fecha y ventas
 
-To process data, you can modify the app.py script to include your data processing steps, using pandas for data manipulation and analysis.
+2. **Exploración**
+   - Abre `explore.ipynb`
+   - Analiza tendencias, estacionalidad y patrones
 
-## Contributors
+3. **Preprocesamiento**
+   - Limpieza de datos
+   - Manejo de valores faltantes
+   - Detección de outliers
+   - Creación de features temporales
 
-This template was built as part of the [Data Science and Machine Learning Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning) by 4Geeks Academy by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Learn more about [4Geeks Academy BootCamp programs](https://4geeksacademy.com/us/programs) here.
+4. **Modelado**
+   - Entrenamiento de modelos de series de tiempo
+   - Validación temporal (train/test split)
+   - Optimización de hiperparámetros
 
-Other templates and resources like this can be found on the school's GitHub page.
+5. **Evaluación**
+   - Métricas: RMSE, MAE, MAPE
+   - Visualización de predicciones vs valores reales
+
+6. **Predicción**
+   - Generación de forecasts
+   - Intervalos de confianza
+
+## 📊 Modelos Implementados
+
+### 1. ARIMA/SARIMA
+Modelos clásicos de series temporales que capturan autocorrelación y estacionalidad.
+
+```python
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+# Ejemplo de uso
+model = SARIMAX(data, order=(1,1,1), seasonal_order=(1,1,1,12))
+results = model.fit()
+forecast = results.forecast(steps=30)
+```
+
+### 2. Prophet
+Modelo robusto desarrollado por Facebook para series de tiempo con estacionalidad fuerte.
+
+```python
+from prophet import Prophet
+
+# Ejemplo de uso
+model = Prophet()
+model.fit(df)
+future = model.make_future_dataframe(periods=90)
+forecast = model.predict(future)
+```
+
+### 3. Machine Learning
+Modelos de ML adaptados para series temporales con feature engineering.
+
+```python
+from xgboost import XGBRegressor
+
+# Ejemplo con features temporales
+model = XGBRegressor()
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+```
+
+## 📈 Métricas de Evaluación
+
+El proyecto utiliza las siguientes métricas para evaluar el rendimiento:
+
+- **RMSE** (Root Mean Squared Error): Error cuadrático medio
+- **MAE** (Mean Absolute Error): Error absoluto medio
+- **MAPE** (Mean Absolute Percentage Error): Error porcentual absoluto medio
+- **R²** (Coeficiente de Determinación): Bondad de ajuste
+
+## 🛠️ Tecnologías Utilizadas
+
+### Core
+- **Python 3.11+**
+- **pandas**: Manipulación de datos temporales
+- **numpy**: Operaciones numéricas
+
+### Visualización
+- **matplotlib**: Gráficos básicos
+- **seaborn**: Visualizaciones estadísticas
+- **plotly**: Gráficos interactivos
+
+### Machine Learning y Forecasting
+- **statsmodels**: Modelos ARIMA/SARIMA
+- **prophet**: Forecasting con Prophet
+- **scikit-learn**: Preprocesamiento y validación
+- **xgboost**: Gradient Boosting para series temporales
+
+### Utilidades
+- **jupyter**: Notebooks interactivos
+- **SQLAlchemy**: Gestión de bases de datos
+
+## 📝 Ejemplo de Código
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from statsmodels.tsa.seasonal import seasonal_decompose
+from prophet import Prophet
+
+# Cargar datos
+df = pd.read_csv('data/raw/ventas.csv', parse_dates=['fecha'])
+df.set_index('fecha', inplace=True)
+
+# Análisis de estacionalidad
+decomposition = seasonal_decompose(df['ventas'], model='multiplicative', period=12)
+decomposition.plot()
+plt.show()
+
+# Modelo Prophet
+df_prophet = df.reset_index()
+df_prophet.columns = ['ds', 'y']
+
+model = Prophet(
+    yearly_seasonality=True,
+    weekly_seasonality=True,
+    daily_seasonality=False
+)
+model.fit(df_prophet)
+
+# Predicción a 90 días
+future = model.make_future_dataframe(periods=90)
+forecast = model.predict(future)
+
+# Visualización
+model.plot(forecast)
+model.plot_components(forecast)
+plt.show()
+
+# Métricas
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+y_true = df_prophet['y'].values
+y_pred = forecast['yhat'][:len(y_true)].values
+
+mae = mean_absolute_error(y_true, y_pred)
+rmse = mean_squared_error(y_true, y_pred, squared=False)
+mape = (abs(y_true - y_pred) / y_true).mean() * 100
+
+print(f'MAE: {mae:.2f}')
+print(f'RMSE: {rmse:.2f}')
+print(f'MAPE: {mape:.2f}%')
+```
+
+## 🎯 Casos de Uso
+
+- **Retail**: Predicción de demanda de productos
+- **E-commerce**: Planificación de inventario
+- **Manufactura**: Forecasting de producción
+- **Finanzas**: Predicción de ingresos
+- **Supply Chain**: Optimización de cadena de suministro
+
+## 📊 Visualizaciones Incluidas
+
+- Gráficos de series temporales
+- Descomposición (tendencia + estacionalidad + residuos)
+- Autocorrelación (ACF) y autocorrelación parcial (PACF)
+- Predicciones con intervalos de confianza
+- Comparación de modelos
+- Análisis de errores
+
+## 🔍 Próximos Pasos
+
+- [ ] Implementar modelos LSTM para forecasting
+- [ ] Agregar detección automática de anomalías
+- [ ] Incluir variables exógenas (festivos, promociones)
+- [ ] Crear dashboard interactivo con Streamlit
+- [ ] Implementar pipeline de MLOps
+- [ ] Agregar backtesting automático
+- [ ] Exportar predicciones a formatos empresariales
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Para cambios importantes:
+
+1. Fork el proyecto
+2. Crea una rama feature (`git checkout -b feature/NuevaCaracteristica`)
+3. Commit tus cambios (`git commit -m 'Add: nueva característica'`)
+4. Push a la rama (`git push origin feature/NuevaCaracteristica`)
+5. Abre un Pull Request
+
+## 📚 Referencias y Recursos
+
+- [Statsmodels Documentation](https://www.statsmodels.org/)
+- [Prophet Documentation](https://facebook.github.io/prophet/)
+- [Time Series Analysis with Python](https://www.manning.com/books/time-series-forecasting-in-python-book)
+- [Forecasting: Principles and Practice](https://otexts.com/fpp3/)
+
+## 📄 Licencia
+
+Este proyecto está basado en el template de [4Geeks Academy](https://4geeksacademy.com) para el bootcamp de Data Science y Machine Learning.
+
+## 👤 Autor
+
+**DannyAIX**
+
+- GitHub: [@DannyAIX](https://github.com/DannyAIX)
+- Proyecto: [Series-Tiempo-Prediccion-Ventas-Danny](https://github.com/DannyAIX/Series-Tiempo-Prediccion-Ventas-Danny)
+
+## 🙏 Agradecimientos
+
+- [4Geeks Academy](https://4geeksacademy.com) por el template base y la formación
+- Comunidad de Data Science
+- Desarrolladores de statsmodels, Prophet y scikit-learn
+
+---
+
+⭐️ Si este proyecto te resultó útil, considera darle una estrella en GitHub
+
+📊 **¿Necesitas predecir ventas?** Este proyecto es un excelente punto de partida para implementar forecasting en tu negocio.
